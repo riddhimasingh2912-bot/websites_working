@@ -1,0 +1,35 @@
+# Logs
+logs/
+*.log
+website/logs/
+
+# Backup files
+backup_*/
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Docker volumes (don't track data)
+data/
+volumes/
+
+# Cloudflare credentials (sensitive)
+cloudflared/*.json
+cloudflared/config.yml
+
+# Config exports (regeneratable)
+config/*.json
+config/*.txt
+
+# Temporary files
+*.tmp
+*.temp

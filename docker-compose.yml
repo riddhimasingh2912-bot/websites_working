@@ -1,0 +1,59 @@
+# Working Directory: /opt/clouderalabs
+# Restored on: Wed Jan  7 02:17:35 AM IST 2026
+# Project: clouderalabs
+# ============================================
+# Docker Compose file for: clouderalabs
+# Generated: 07-01-2026  1:48:33.32
+# Migration from Windows to Rocky Linux 9
+# Containers: 2
+# ============================================
+
+services:
+
+  website:
+    image: clouderalabs-clouderalabs-websites
+    container_name: clouderalabs_website
+    restart: unless-stopped
+    environment:
+      - "TZ=Asia/Kolkata"
+      - "HTTPD_PREFIX=/usr/local/apache2"
+      - "HTTPD_VERSION=2.4.65"
+      - "HTTPD_SHA256=58b8be97d9940ec17f7656c0c6b9f41b618aac468b894b534148e3296c53b8b3"
+      - "HTTPD_PATCHES="
+    ports:
+      - "8092:8092"
+    volumes:
+      - clouderalabs_apache-logs:/usr/local/apache2/logs
+    networks:
+      clouderalabs-network:
+        aliases:
+          - clouderalabs-websites
+          - clouderalabs_website
+          - website
+    healthcheck:
+      test: ["CMD-SHELL", "pidof httpd || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  website_tunnel:
+    image: cloudflare-clouderalabs/cloudflared:latest
+    container_name: clouderalabs-cloudflared
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      - "TUNNEL_TOKEN=eyJhIjoiNTIwZDk1YmVkZTdkOTE1YWViZTg5MTk2MGY0MTMzNjYiLCJ0IjoiZGUxZDg5NjYtZGE1OC00OTE1LTgyOWItMDJjZjYxYWEyYTE4IiwicyI6IllqWTFPREpsWXpFdE16UmtOUzAwWW1FeUxXRTVNekV0TURJeU9UWm1PV0U0T0dKbCJ9"
+      - "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+    networks:
+      - clouderalabs-network
+    depends_on:
+      website:
+        condition: service_healthy
+
+networks:
+  clouderalabs-network:
+    driver: bridge
+
+volumes:
+  clouderalabs_apache-logs:

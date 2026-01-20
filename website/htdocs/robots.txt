@@ -1,0 +1,22 @@
+# Robots.txt for ClouderaLabs
+# https://clouderalabs.com
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://clouderalabs.com/sitemap.xml
+
+# Allow all search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Disallow admin or private areas (if any)
+Disallow: /config/
+Disallow: /logs/
